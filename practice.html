@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Advanced Automation Practice</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        body {
+          font-family: 'Segoe UI', sans-serif;
+          margin: 0;
+          padding: 0;
+          background: #eef2f5;
+        }
+
+        header {
+          background: #1a73e8;
+          color: white;
+          padding: 20px;
+          text-align: center;
+        }
+
+        .tabs {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          margin-top: 20px;
+        }
+
+        .tab-button {
+          padding: 10px 20px;
+          background: #fff;
+          border: 1px solid #ccc;
+          margin: 0 5px;
+          cursor: pointer;
+          border-radius: 8px 8px 0 0;
+        }
+
+        .tab-button.active {
+          background: #1a73e8;
+          color: #fff;
+        }
+
+        .tab-content {
+          display: none;
+          background: white;
+          padding: 20px;
+          max-width: 1000px;
+          margin: 0 auto;
+          border: 1px solid #ccc;
+          border-top: none;
+          border-radius: 0 0 10px 10px;
+        }
+
+        .tab-content.active {
+          display: block;
+        }
+
+        section {
+          margin-bottom: 25px;
+        }
+
+        label, input, select, textarea {
+          display: block;
+          width: 100%;
+          margin: 10px 0;
+        }
+
+        input, select, textarea {
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 6px;
+        }
+
+        button {
+          padding: 10px 20px;
+          background: #1a73e8;
+          color: white;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          margin-top: 10px;
+        }
+
+        button:hover {
+          background: #0d5ecd;
+        }
+
+        #preview {
+          max-width: 120px;
+          display: block;
+          margin-top: 10px;
+        }
+
+        .draggable {
+          width: 120px;
+          height: 120px;
+          background: #1a73e8;
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 8px;
+          cursor: move;
+        }
+
+        .dropzone {
+          width: 300px;
+          height: 150px;
+          border: 2px dashed #aaa;
+          background: #f9f9f9;
+          margin-top: 20px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .modal {
+          display: none;
+          position: fixed;
+          top: 0; left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0,0,0,0.6);
+          justify-content: center;
+          align-items: center;
+        }
+
+        .modal-content {
+          background: #fff;
+          padding: 30px;
+          border-radius: 10px;
+          width: 300px;
+        }
+
+        .accordion {
+          margin-top: 15px;
+        }
+
+        .accordion-item {
+          border: 1px solid #ccc;
+          margin-bottom: 10px;
+          border-radius: 6px;
+        }
+
+        .accordion-header {
+          padding: 10px;
+          background: #f2f2f2;
+          cursor: pointer;
+        }
+
+        .accordion-body {
+          padding: 10px;
+          display: none;
+          background: #fff;
+        }
+
+        iframe {
+          border: none;
+          border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Advanced Automation Practice Page</h1>
+</header>
+
+<div class="tabs">
+    <button class="tab-button active" onclick="openTab('forms')">Forms</button>
+    <button class="tab-button" onclick="openTab('upload')">File Handling</button>
+    <button class="tab-button" onclick="openTab('drag')">Drag & Drop</button>
+    <button class="tab-button" onclick="openTab('popup')">Popups</button>
+    <button class="tab-button" onclick="openTab('iframe')">iFrame</button>
+    <button class="tab-button" onclick="openTab('extra')">Extras</button>
+</div>
+
+<div id="forms" class="tab-content active">
+    <section>
+        <h3>Login Form</h3>
+        <label>Username</label>
+        <input type="text" placeholder="Enter username">
+        <label>Password</label>
+        <input type="password" placeholder="Enter password">
+        <button onclick="alert('Login Clicked')">Login</button>
+    </section>
+
+    <section>
+        <h3>Options</h3>
+        <label><input type="checkbox"> I agree to terms</label>
+        <label><input type="radio" name="gender"> Male</label>
+        <label><input type="radio" name="gender"> Female</label>
+        <label>Choose Language</label>
+        <select>
+            <option>Java</option>
+            <option>Python</option>
+            <option>JavaScript</option>
+        </select>
+    </section>
+</div>
+
+<div id="upload" class="tab-content">
+    <h3>Image Upload / Delete / Download</h3>
+    <input type="file" id="imageUpload" accept="image/*" />
+    <img id="preview" src="" style="display:none;" />
+    <br />
+    <button onclick="deleteImage()">Delete</button>
+    <a id="downloadLink" download="downloaded.jpg" style="display:none;">Download</a>
+</div>
+
+<div id="drag" class="tab-content">
+    <h3>Drag and Drop</h3>
+    <div id="draggable" class="draggable" draggable="true">Drag Me</div>
+    <div id="dropzone" class="dropzone">Drop Here</div>
+</div>
+
+<div id="popup" class="tab-content">
+    <h3>Pop-Ups</h3>
+    <button onclick="openModal()">Open Modal</button>
+    <button onclick="alert('This is an alert box!')">Alert</button>
+    <button onclick="confirm('Are you sure?')">Confirm</button>
+
+    <div class="modal" id="myModal">
+        <div class="modal-content">
+            <h4>Modal Popup</h4>
+            <p>This is a modal dialog.</p>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<div id="iframe" class="tab-content">
+    <h3>Embedded iFrame</h3>
+    <iframe src="https://www.wikipedia.org" width="100%" height="300"></iframe>
+</div>
+
+<div id="extra" class="tab-content">
+    <h3>Advanced Controls</h3>
+    <label>Date Picker</label>
+    <input type="date">
+
+    <label>Range Slider</label>
+    <input type="range" min="1" max="100" value="50">
+
+    <label>Textarea</label>
+    <textarea rows="4" placeholder="Enter notes..."></textarea>
+
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">What is Selenium?</div>
+            <div class="accordion-body">Selenium is a browser automation framework used for testing web applications.</div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">What is Appium?</div>
+            <div class="accordion-body">Appium is an open-source tool for automating native, mobile web, and hybrid applications on Android and iOS.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(tabName) {
+      const tabs = document.querySelectorAll('.tab-content');
+      const buttons = document.querySelectorAll('.tab-button');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      buttons.forEach(btn => btn.classList.remove('active'));
+      document.getElementById(tabName).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    const imageInput = document.getElementById('imageUpload');
+    const preview = document.getElementById('preview');
+    const downloadLink = document.getElementById('downloadLink');
+
+    imageInput.addEventListener('change', function () {
+      const file = this.files[0];
+      if (file) {
+        const url = URL.createObjectURL(file);
+        preview.src = url;
+        preview.style.display = 'block';
+        downloadLink.href = url;
+        downloadLink.style.display = 'inline';
+      }
+    });
+
+    function deleteImage() {
+      preview.src = '';
+      preview.style.display = 'none';
+      downloadLink.style.display = 'none';
+      imageInput.value = '';
+    }
+
+    const draggable = document.getElementById('draggable');
+    const dropzone = document.getElementById('dropzone');
+
+    draggable.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', 'dragging');
+    });
+
+    dropzone.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropzone.style.background = '#e0ffe0';
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.style.background = '#f9f9f9';
+    });
+
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropzone.textContent = 'Dropped!';
+      dropzone.style.background = '#c6f6c6';
+    });
+
+    function openModal() {
+      document.getElementById('myModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('myModal').style.display = 'none';
+    }
+
+    function toggleAccordion(header) {
+      const body = header.nextElementSibling;
+      body.style.display = body.style.display === 'block' ? 'none' : 'block';
+    }
+</script>
+
+</body>
+</html>
